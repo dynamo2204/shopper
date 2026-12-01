@@ -78,6 +78,9 @@
             Łącznie:
             {{ number_format(collect($cart)->sum(fn($item) => $item['price'] * $item['quantity']), 2, ',', ' ') }} zł
         </h5>
+        <p class="text-muted small mb-0">
+            Ceny zostaną potwierdzone przy składaniu zamówienia.
+        </p>
     </div>
         <div class="text-end mt-3">
     <a href="{{ route('checkout.index') }}" class="btn btn-success">
