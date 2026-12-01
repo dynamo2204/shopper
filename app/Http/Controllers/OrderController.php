@@ -186,7 +186,7 @@ class OrderController extends Controller
                 $order = Order::create([
                     'user_id' => $request->user()->id,
                     'total' => $total,
-                    'status' => 'pending',
+                    'status' => 'w przygotowaniu',
 
                     'shipping_first_name' => $checkoutData['shipping_first_name'],
                     'shipping_last_name' => $checkoutData['shipping_last_name'],

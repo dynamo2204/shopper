@@ -18,7 +18,7 @@ return new class extends Migration
 
     $table->decimal('total', 10, 2);
 
-    $table->string('status')->default('pending');
+    $table->string('status')->default('w przygotowaniu');
 
     $table->timestamps();
 });

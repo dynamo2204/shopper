@@ -41,6 +41,7 @@ class OrderTest extends TestCase
         $this->assertDatabaseHas('orders', [
             'user_id' => $user->id,
             'total' => 100.00 + config('shop.shipping_cost'),
+            'status' => 'w przygotowaniu',
         ]);
         $this->assertSame(4, $product->fresh()->stock);
     }
