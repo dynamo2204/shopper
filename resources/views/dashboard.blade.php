@@ -42,18 +42,20 @@
                             <small class="text-danger">Brak w magazynie</small>
                         @endif
                     </div>
-                    @if($product->stock > 0)
-    <form method="POST" action="{{ route('cart.add', $product) }}">
-        @csrf
-        <button type="submit" class="btn btn-dark w-100 mt-2">
-            Dodaj do koszyka
-        </button>
-    </form>
-@else
-    <button class="btn btn-secondary w-100 mt-2" disabled>
-        Niedostępny
-    </button>
-@endif
+                    @if(! auth()->user()->isAdmin())
+                        @if($product->stock > 0)
+                            <form method="POST" action="{{ route('cart.add', $product) }}">
+                                @csrf
+                                <button type="submit" class="btn btn-dark w-100 mt-2">
+                                    Dodaj do koszyka
+                                </button>
+                            </form>
+                        @else
+                            <button class="btn btn-secondary w-100 mt-2" disabled>
+                                Niedostępny
+                            </button>
+                        @endif
+                    @endif
                 </div>
             </div>
         </div>

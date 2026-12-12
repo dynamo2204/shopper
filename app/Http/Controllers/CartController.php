@@ -44,7 +44,7 @@ class CartController extends Controller
             ->with('success', 'Dodano produkt do koszyka.');
     }
 
-        public function remove(Product $product)
+    public function remove(Product $product)
     {
         $cart = session()->get('cart', []);
 
@@ -56,27 +56,28 @@ class CartController extends Controller
         return redirect()->route('cart.index')
             ->with('success', 'Produkt usunięto z koszyka.');
     }
+
     public function update(Request $request, Product $product)
-{
-    $request->validate([
-        'quantity' => 'required|integer|min:1|max:100000',
-    ]);
+    {
+        $request->validate([
+            'quantity' => 'required|integer|min:1|max:100000',
+        ]);
 
-    $quantity = $request->input('quantity');
+        $quantity = $request->input('quantity');
 
-    if ($quantity > $product->stock) {
+        if ($quantity > $product->stock) {
+            return redirect()->route('cart.index')
+                ->with('error', 'Brak wystarczającej ilości produktu w magazynie.');
+        }
+
+        $cart = session()->get('cart', []);
+
+        if (isset($cart[$product->id])) {
+            $cart[$product->id]['quantity'] = $quantity;
+            session()->put('cart', $cart);
+        }
+
         return redirect()->route('cart.index')
-            ->with('error', 'Brak wystarczającej ilości produktu w magazynie.');
+            ->with('success', 'Zmieniono ilość produktu.');
     }
-
-    $cart = session()->get('cart', []);
-
-    if (isset($cart[$product->id])) {
-        $cart[$product->id]['quantity'] = $quantity;
-        session()->put('cart', $cart);
-    }
-
-    return redirect()->route('cart.index')
-        ->with('success', 'Zmieniono ilość produktu.');
-}
 }
