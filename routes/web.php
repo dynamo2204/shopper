@@ -43,7 +43,6 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('users', AdminUserController::class);
     Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
-    Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.updateStatus');
 });
 
 Route::middleware(['auth', 'staff'])->prefix('manage')->name('manage.')->group(function () {

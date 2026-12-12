@@ -18,7 +18,6 @@
                         <th>Produkty</th>
                         <th>Kwota</th>
                         <th>Data</th>
-                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,20 +43,6 @@
                             </td>
                             <td><strong>{{ number_format($order->total, 2, ',', ' ') }} zł</strong></td>
                             <td>{{ $order->created_at->format('d.m.Y H:i') }}</td>
-                            <td>
-                                <form method="POST" action="{{ route('admin.orders.updateStatus', $order) }}" class="d-flex gap-2">
-                                    @csrf
-                                    @method('PATCH')
-                                    <select name="status" class="form-select form-select-sm" style="width: 165px">
-                                        @foreach(['w przygotowaniu', 'wysłane', 'dostarczone'] as $status)
-                                            <option value="{{ $status }}" @selected($order->status === $status)>
-                                                {{ $status }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    <button type="submit" class="btn btn-sm btn-outline-primary">Zapisz</button>
-                                </form>
-                            </td>
                         </tr>
                     @endforeach
                 </tbody>

@@ -12,10 +12,6 @@
                 <h5>Zamówienie nr {{ $order->id }}</h5>
 
                 <p>
-                    Status: {{ $order->status }}
-                </p>
-
-                <p>
                     Data: {{ $order->created_at->format('d.m.Y H:i') }}
                 </p>
 

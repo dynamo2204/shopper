@@ -11,15 +11,14 @@ class AdminOrderTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_admin_can_view_orders_and_change_status(): void
+    public function test_admin_can_view_orders_without_status(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $klient = User::factory()->create(['role' => 'klient']);
 
-        $order = Order::create([
+        Order::create([
             'user_id' => $klient->id,
             'total' => 114.00,
-            'status' => 'w przygotowaniu',
             'shipping_first_name' => 'Jan',
             'shipping_last_name' => 'Kowalski',
         ]);
@@ -27,15 +26,8 @@ class AdminOrderTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.orders.index'))
             ->assertOk()
-            ->assertSee('Jan Kowalski');
-
-        $this->actingAs($admin)
-            ->patch(route('admin.orders.updateStatus', $order), [
-                'status' => 'wysłane',
-            ])
-            ->assertRedirect(route('admin.orders.index'));
-
-        $this->assertSame('wysłane', $order->fresh()->status);
+            ->assertSee('Jan Kowalski')
+            ->assertDontSee('Status');
     }
 
     public function test_klient_cannot_access_admin_orders(): void
